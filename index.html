@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huellitas Peludas - Beta</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #fff8f0;
+      color: #3d2c2e;
+      line-height: 1.6;
+    }
+
+    /* Encabezado */
+    header {
+      background: linear-gradient(135deg, #ff8c42, #ff5e5b);
+      color: white;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: 0 4px 12px rgba(255, 94, 91, 0.25);
+    }
+
+    .logo-svg {
+      width: 90px;
+      height: 90px;
+      margin-bottom: 0.5rem;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      opacity: 0.95;
+      margin-top: 0.3rem;
+    }
+
+    .badge-beta {
+      display: inline-block;
+      background-color: #ffd166;
+      color: #3d2c2e;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      margin-top: 0.6rem;
+      text-transform: uppercase;
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 850px;
+      margin: 2rem auto;
+      padding: 0 1.2rem;
+    }
+
+    /* Sección de Servicios */
+    .section-title {
+      text-align: center;
+      color: #ff5e5b;
+      font-size: 1.6rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      border: 2px solid #ffe8d6;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      width: 55px;
+      height: 55px;
+      margin-bottom: 0.8rem;
+    }
+
+    .card h3 {
+      color: #ff8c42;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Sección del Formulario */
+    .contact-box {
+      background: white;
+      border-radius: 22px;
+      padding: 2rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      border: 2px solid #ffe8d6;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #5c4033;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid #f0dfd1;
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #ff8c42;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #ff8c42, #ff5e5b);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: bold;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 94, 91, 0.3);
+      transition: opacity 0.2s;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.9;
+    }
+
+    /* Pie de página */
+    footer {
+      text-align: center;
+      padding: 1.8rem 1rem;
+      color: #8c7062;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado con dibujo de perrito -->
+  <header>
+    <svg class="logo-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <!-- Orejas -->
+      <ellipse cx="28" cy="48" rx="16" ry="28" fill="#8d5524" transform="rotate(-18 28 48)"/>
+      <ellipse cx="92" cy="48" rx="16" ry="28" fill="#8d5524" transform="rotate(18 92 48)"/>
+      <!-- Cara -->
+      <circle cx="60" cy="60" r="36" fill="#f1c27d"/>
+      <!-- Mancha en ojo -->
+      <ellipse cx="44" cy="54" rx="11" ry="13" fill="#c68642"/>
+      <!-- Ojos -->
+      <circle cx="45" cy="53" r="5" fill="#2c1d18"/>
+      <circle cx="47" cy="51" r="1.8" fill="#fff"/>
+      <circle cx="75" cy="53" r="5" fill="#2c1d18"/>
+      <circle cx="77" cy="51" r="1.8" fill="#fff"/>
+      <!-- Hocico -->
+      <ellipse cx="60" cy="70" rx="14" ry="10" fill="#fff3e0"/>
+      <ellipse cx="60" cy="66" rx="6" ry="4" fill="#2c1d18"/>
+      <!-- Boca -->
+      <path d="M52 72 Q60 79 68 72" stroke="#2c1d18" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- Lengua -->
+      <path d="M57 75 Q60 85 63 75" fill="#ff5e5b"/>
+    </svg>
+
+    <h1>Huellitas Peludas</h1>
+    <p>Cuidado, cariño y estilo para tu mejor amigo</p>
+    <span class="badge-beta">Versión Beta</span>
+  </header>
+
+  <div class="container">
+
+    <!-- Servicios con dibujos -->
+    <h2 class="section-title">Nuestros Servicios</h2>
+    <div class="services">
+
+      <!-- Tarjeta 1: Baño -->
+      <div class="card">
+        <svg class="card-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="28" fill="#e0f7fa"/>
+          <!-- Burbujas -->
+          <circle cx="22" cy="24" r="6" fill="#4dd0e1"/>
+          <circle cx="36" cy="20" r="8" fill="#80deea"/>
+          <circle cx="44" cy="32" r="5" fill="#26c6da"/>
+          <circle cx="28" cy="38" r="10" fill="#00acc1"/>
+          <circle cx="25" cy="35" r="2.5" fill="#fff" opacity="0.7"/>
+        </svg>
+        <h3>Baño y Spa</h3>
+        <p>Shampoo hipoalergénico, secado suave y mucho cariño.</p>
+      </div>
+
+      <!-- Tarjeta 2: Peluquería -->
+      <div class="card">
+        <svg class="card-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="28" fill="#ffe8d6"/>
+          <!-- Patita -->
+          <ellipse cx="32" cy="38" rx="11" ry="9" fill="#ff8c42"/>
+          <circle cx="21" cy="25" r="5" fill="#ff8c42"/>
+          <circle cx="32" cy="20" r="5.5" fill="#ff8c42"/>
+          <circle cx="43" cy="25" r="5" fill="#ff8c42"/>
+        </svg>
+        <h3>Corte y Estilo</h3>
+        <p>Corte de pelo según la raza, limpieza de oídos y uñas.</p>
+      </div>
+
+      <!-- Tarjeta 3: Veterinaria -->
+      <div class="card">
+        <svg class="card-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="28" fill="#fce4ec"/>
+          <!-- Corazón con cruz -->
+          <path d="M32 48 C18 38 14 28 19 21 C23 16 29 18 32 23 C35 18 41 16 45 21 C50 28 46 38 32 48 Z" fill="#ff5e5b"/>
+          <rect x="29.5" y="25" width="5" height="13" rx="1.5" fill="#fff"/>
+          <rect x="25.5" y="29" width="13" height="5" rx="1.5" fill="#fff"/>
+        </svg>
+        <h3>Chequeo Básico</h3>
+        <p>Revisión general para asegurar que tu mascota esté feliz y sana.</p>
+      </div>
+
+    </div>
+
+    <!-- Formulario conectado a Formspree -->
+    <div class="contact-box">
+      <h2 class="section-title">¡Envíanos tu solicitud!</h2>
+      <form action="https://formspree.io/f/moewyrag" method="POST">
+        
+        <div class="form-group">
+          <label for="nombre">Tu nombre:</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej: Carlos" required>
+        </div>
+
+        <div class="form-group">
+          <label for="mascota">Nombre de tu mascota:</label>
+          <input type="text" id="mascota" name="mascota" placeholder="Ej: Toby" required>
+        </div>
+
+        <div class="form-group">
+          <label for="contacto">Tu teléfono o correo:</label>
+          <input type="text" id="contacto" name="contacto" placeholder="Para responderte" required>
+        </div>
+
+        <div class="form-group">
+          <label for="servicio">¿Qué servicio necesitas?</label>
+          <select id="servicio" name="servicio">
+            <option value="Baño y Spa">Baño y Spa</option>
+            <option value="Corte y Estilo">Corte y Estilo</option>
+            <option value="Chequeo Básico">Chequeo Básico</option>
+            <option value="Consulta general">Consulta general</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="mensaje">Mensaje o detalles extra:</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos sobre tu peludito..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Enviar solicitud 🐾</button>
+      </form>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2026 Huellitas Peludas - Sitio en versión Beta</p>
+  </footer>
+
+</body>
+</html>
