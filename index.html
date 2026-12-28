@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huellitas Peludas - Beta</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #fff8f0;
+      color: #3d2c2e;
+      line-height: 1.6;
+    }
+
+    /* Encabezado con foto real de perrito */
+    header {
+      background: linear-gradient(135deg, #ff8c42, #ff5e5b);
+      color: white;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: 0 4px 12px rgba(255, 94, 91, 0.25);
+    }
+
+    .logo-img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid white;
+      margin-bottom: 0.7rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      opacity: 0.95;
+      margin-top: 0.3rem;
+    }
+
+    .badge-beta {
+      display: inline-block;
+      background-color: #ffd166;
+      color: #3d2c2e;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      margin-top: 0.6rem;
+      text-transform: uppercase;
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 850px;
+      margin: 2rem auto;
+      padding: 0 1.2rem;
+    }
+
+    /* Sección de Servicios */
+    .section-title {
+      text-align: center;
+      color: #ff5e5b;
+      font-size: 1.6rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      border: 2px solid #ffe8d6;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 1.2rem;
+    }
+
+    .card h3 {
+      color: #ff8c42;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Apartado 1: Galería de peluditos */
+    .gallery-box {
+      background: white;
+      border-radius: 22px;
+      padding: 2rem 1.4rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      border: 2px solid #ffe8d6;
+      margin-bottom: 2.5rem;
+    }
+
+    .gallery-subtitle {
+      text-align: center;
+      color: #7a5c52;
+      font-size: 0.98rem;
+      margin-top: -0.6rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      border: 2px solid #fff0e5;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.07);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(transparent, rgba(44, 29, 24, 0.85));
+      color: #fff;
+      padding: 1.2rem 0.7rem 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    /* Sección del Formulario */
+    .contact-box {
+      background: white;
+      border-radius: 22px;
+      padding: 2rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      border: 2px solid #ffe8d6;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #5c4033;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid #f0dfd1;
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+      background-color: #fff;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #ff8c42;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 115px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #ff8c42, #ff5e5b);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: bold;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 94, 91, 0.3);
+      transition: opacity 0.2s;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.9;
+    }
+
+    /* Pie de página */
+    footer {
+      text-align: center;
+      padding: 1.8rem 1rem;
+      color: #8c7062;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado con foto real -->
+  <header>
+    <img class="logo-img" src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=400&q=80" alt="Perrito feliz de Huellitas Peludas">
+    <h1>Huellitas Peludas</h1>
+    <p>Cuidado, cariño y estilo para tu mejor amigo</p>
+    <span class="badge-beta">Versión Beta</span>
+  </header>
+
+  <div class="container">
+
+    <!-- Servicios con fotos reales -->
+    <h2 class="section-title">Nuestros Servicios</h2>
+    <div class="services">
+
+      <!-- Tarjeta 1: Baño -->
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=500&q=80" alt="Perro en el baño">
+        <div class="card-content">
+          <h3>Baño</h3>
+          <p>Shampoo hipoalergénico, secado suave y mucho cariño.</p>
+        </div>
+      </div>
+
+      <!-- Tarjeta 2: Peluquería -->
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=500&q=80" alt="Perrito arreglado">
+        <div class="card-content">
+          <h3>Corte y Estilo</h3>
+          <p>Corte de pelo según la raza, limpieza de oídos y uñas.</p>
+        </div>
+      </div>
+
+      <!-- Tarjeta 3: Veterinaria -->
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=500&q=80" alt="Chequeo veterinario">
+        <div class="card-content">
+          <h3>Chequeo Básico</h3>
+          <p>Revisión general para asegurar que tu mascota esté feliz y sana.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Apartado 1: Galería de peluditos -->
+    <section class="gallery-box">
+      <h2 class="section-title">Galería de Peluditos</h2>
+      <p class="gallery-subtitle">Algunos de nuestros clientes felices después de su visita</p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=500&q=80" alt="Toby después de su baño">
+          <div class="gallery-caption">Toby · Baño y aroma</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=500&q=80" alt="Luna con corte de estilo">
+          <div class="gallery-caption">Luna · Corte de estilo</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=500&q=80" alt="Max posando">
+          <div class="gallery-caption">Max · Spa relajante</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1591160690555-5debfba289f0?auto=format&fit=crop&w=500&q=80" alt="Canela feliz">
+          <div class="gallery-caption">Canela · Chequeo listo</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario conectado a Formspree -->
+    <div class="contact-box">
+      <h2 class="section-title">¡Envíanos tu solicitud!</h2>
+      <form action="https://formspree.io/f/moewyrag" method="POST">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Tu nombre:</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: Carlos" required>
+          </div>
+
+          <div class="form-group">
+            <label for="mascota">Nombre de tu mascota:</label>
+            <input type="text" id="mascota" name="mascota" placeholder="Ej: Toby" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="raza">Raza de perro:</label>
+            <select id="raza" name="raza" required>
+              <option value="" selected disabled>Selecciona una raza</option>
+              <option value="Mestizo / Criollo">Mestizo / Criollo</option>
+              <option value="Poodle / Caniche">Poodle / Caniche</option>
+              <option value="Chihuahua">Chihuahua</option>
+              <option value="Yorkshire Terrier">Yorkshire Terrier</option>
+              <option value="Pomerania">Pomerania</option>
+              <option value="Shih Tzu">Shih Tzu</option>
+              <option value="Schnauzer">Schnauzer</option>
+              <option value="French Bulldog">French Bulldog</option>
+              <option value="Golden Retriever">Golden Retriever</option>
+              <option value="Labrador Retriever">Labrador Retriever</option>
+              <option value="Pastor Alemán">Pastor Alemán</option>
+              <option value="Beagle">Beagle</option>
+              <option value="Salchicha (Dachshund)">Salchicha (Dachshund)</option>
+              <option value="Otra raza">Otra raza (especificar abajo)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contacto">Tu teléfono o correo:</label>
+            <input type="text" id="contacto" name="contacto" placeholder="Para responderte" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="servicio">¿Qué servicio necesitas?</label>
+            <select id="servicio" name="servicio">
+              <option value="Baño">Baño</option>
+              <option value="Corte y Estilo">Corte y Estilo</option>
+              <option value="Chequeo Básico">Chequeo Básico</option>
+              <option value="Consulta general">Consulta general</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="nudos">¿Tiene nudos?</label>
+            <select id="nudos" name="nudos" required>
+              <option value="No">No</option>
+              <option value="Pocos">Pocos</option>
+              <option value="Muchos">Muchos</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="agresivo">¿Es agresivo?</label>
+            <select id="agresivo" name="agresivo" required>
+              <option value="No">No</option>
+              <option value="Un poco / Nervioso">Un poco / Nervioso</option>
+              <option value="Sí">Sí</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="informacion">Información del perro (¿tiene nudos?, ¿qué raza es?, ¿es agresivo?):</label>
+          <textarea id="informacion" name="informacion" placeholder="Indica si tiene nudos, qué raza es, si es agresivo y cualquier detalle extra..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Enviar solicitud 🐾</button>
+      </form>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2026 Huellitas Peludas - Sitio en versión Beta</p>
+  </footer>
+
+</body>
+</html>
